@@ -29,9 +29,13 @@ Het idee voor sprint twee was om een LLM te gebruiekn om de AI te laten praten m
 
 Idee voor sprint 3 was om feedback te verwerken van Society 5.0 en apparaten te laten samen werken met de AI. De lichten samen laten werken met het script. Waarbij dan de lichten langzaam rood worden naar mate de AI praat. Ook dat LED strip dan wit wordt bij de reboot. Daarnaast ook dat het grote licht langzaam flikkert.
 
+### Sprint 4
+
+Classification detectie emoties, research naar LLM keuze
+
 ## 2. Mijn rol
 
-Mijn rol binnen het project is de AI werkend krijgen en zorgen dat er AI plaatsvind binnen het project. Ideeën voor AI binnen Punishing Home is TTS, STT, Object recognition en een LLM. TTS en STT voor het praten met de AI en gesprekken kunnen voeren met het huis. Object recognition om te herkennen wanneer de bewoner thuis is en of alle klusjes gedaan zijn die gedaan moeten worden. Een LLM om antwoorden te geven op de antwoorden van de gebruiker. In sprint 3 kwam het idee naar boven om ook classification te gebruiken om te herkennen wat voor emotie de user toont.
+Mijn rol binnen het project is de AI werkend krijgen en zorgen dat er AI plaatsvind binnen het project. Ideeën voor AI binnen Punishing Home is TTS, STT, Object recognition en een LLM. TTS en STT voor het praten met de AI en gesprekken kunnen voeren met het huis. Object recognition om te herkennen wanneer de bewoner thuis is en of alle klusjes gedaan zijn die gedaan moeten worden. Een LLM om antwoorden te geven op de antwoorden van de gebruiker. In sprint 3 kwam het idee naar boven om ook classification te gebruiken om te herkennen wat voor emotie de user toont. Met aan het einde de meest getoonde emotie op een bon te printen en die dan te laten zien aan de gebruiker.
 
 ## 3. Experimenten en Prototyping
 
@@ -60,6 +64,9 @@ Besloten om eerst alleen de een LLM het script te laten genereren en de STT late
 
 In sprint 3 heb ik vooral gewerkt/gefinetuned, uit de feedback van society 5.0 bleek dat de AI te veel praatte en dat gebruikers zo afgeleid werden. Het was te eentonig. Daardoor werd dat mijn taak in sprint 3, meer testen wat mensen eng vinden/mensen aan het denken laat zetten. Zo hadden we dan meerdere mensen geinterviewed om te vragen welke volgorde van evenementen mensen het engste vinden. Daaruit bleek dat bijvoorbeeld het tonen van het camera beeld in het begin bleek dan het engst te zijn voor mensen waar je dan gelijk kan zien dat er iets mis is. 
 
+### Sprint 4
+Naar aanleidng van de analyse naar LLM voor de script generatie is er gekozen voor `gemma4:e2b`.
+
 ## 5. Problemen
 
 ### Sprint 1
@@ -74,6 +81,9 @@ Tijdens sprint 2 wist ik niet hoe ik als eerst de LLM samen kon laten werken met
 
 Problemen die ik ben tegen gekomen in sprint 3 waren lichten goed laten samenwerken met de rest en interviews regelen voor aanpassingen aan het script. Waarbij er al dus feedback uit Society 5.0 is gekomen, was meer gerichte feedback nodig om te kijken wat het beste in het script zou passen om dus te laten zien op FLOOR. Ook moest ik kijken hoe ik de lichten goed kan laten samenwerken met de rest van het huis. Uiteindelijk heb ik ervoor gekozen om de lichten langzaam rood te laten worden naar mate de AI praat en dat het grote licht langzaam flikkert. Ook heb ik ervoor gekozen om de LED strip wit te laten worden bij de reboot van het huis. 
 
+### Sprint 4
+Tijdens sprint 4 ook bezig met seminar, zo had ik dus in het grootste deel van de eerste les vrije week geen tijd om te werken aan het project. 
+
 ## 6. Belangrijke Iteraties
 
 ### Sprint 1
@@ -87,6 +97,8 @@ Belangrijkste iteraties zijn het script dat gegenereerd is door de LLM, door TTS
 ### Sprint 3
 Belangrijkste iteraties zijn het aanpassen van het script op basis van de feedback die we hebben gekregen van Society 5.0 en de interviews die we hebben gehouden. Scripts bevat nu dus meer variatie en is minder eentonigheid. Ook dat de lichten dus mee met de ervaring veranderen.
 
+### Sprint 4
+
 ## 7. Het Eindresultaat
 
 ### Sprint 1
@@ -96,6 +108,9 @@ Eind van deze sprint zijn twee kartonnnen huizen gemaakt die we kunnen gebruiken
 ### Sprint 2
 
 Eind van deze sprint is een script dat gegenereerd is door de LLM en dit script wordt uitgesproken door TTS. Ook is er een persona die op de TV geprojecteerd wordt en die mond beweegt wanneer de AI praat. Het laat ook een het beeld zien van de kamer waar de gebruiker zich bevindt. Een ventilator die aan gaat wat laat zien dat de AI in controle van het huis is. LEDs die roder worden naar mate de AI bozer wordt.
+
+### Sprint 3
+Scripts die aangepast zijn op basis van de feedback die we hebben gekregen van Society 5.0 en de interviews die we hebben gehouden. Scripts bevat nu dus meer variatie en is minder eentonigheid. Ook dat de lichten dus mee met de ervaring veranderen.
 
 ## 8. Geleerd
 
@@ -107,6 +122,9 @@ In deze sprint heb ik geleerd dat het belangrijk is om goed te brainstormen en i
 
 In deze sprint heb ik geleerd hoe ik een LLM kan gebruiken om een script te genereren en dit script kan laten uitspreken door TTS. Ook heb ik geleerd dat een lichte AI niet altijd de beste keuze is, omdat het minder resources gebruikt en sneller is, maar het kan ook minder goed presteren dan een zwaardere AI. Ook heb ik geleerd dat het belangrijk is om te testen en te experimenteren met verschillende AI's om te zien welke het beste werkt voor ons project. Met behulp van de feedback die we hebben gekregen op society 5.0 hebben we een richtlijn om op te werken.
 
+### Sprint 3
+In deze sprint heb ik geleerd dat het belangrijk is om feedback te verwerken en aanpassingen te maken op basis van de feedback die we hebben gekregen. Ook heb ik geleerd dat het belangrijk is om te testen en te experimenteren met verschillende scripts om te zien welke het beste werkt voor ons project.
+
 ## 9. Volgende Iteraties
 
 ### Sprint 1
@@ -116,3 +134,6 @@ In de volgende sprints gaan we de kartonnen huizen gebruiken als richtlijnen voo
 ### Sprint 2
 
 In de volgende sprints gaan we kijken naar de mogelijkheden van de AI en hoe we deze kunnen implementeren in het huis. We gaan ook kijken naar de mogelijkheden van STT en hoe we deze kunnen implementeren in het huis. Ook gaan we kijken naar de mogelijkheden van object recognition en hoe we deze kunnen implementeren in het huis. Meer apparaten aansluiten aan het smart home. 
+
+### Sprint 3
+In de volgende sprints gaan we kijken naar de mogelijkheden van classification en hoe we deze kunnen implementeren in het huis. We gaan ook kijken naar de mogelijkheden van LLM en hoe we deze kunnen implementeren in het huis. Dan de meeste getoonde emotie op een bon printen en die dan laten zien aan de gebruiker/ergens op te hangen.
