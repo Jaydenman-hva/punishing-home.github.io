@@ -32,7 +32,7 @@ Idee voor sprint 3 was om feedback te verwerken van Society 5.0 en apparaten te 
 
 ### Sprint 4
 
-Classification detectie emoties, research naar LLM keuze.
+Classification detectie emoties, research naar LLM keuze. Gebaseerd op emoties het script veranderen. Aan het einde van de experience een bon/sticker geven waarop dan de emoties laat zien van de gebruiker tijdens de experience.
 
 ## 2. Mijn rol
 
