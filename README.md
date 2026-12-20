@@ -32,11 +32,11 @@ Idee voor sprint 3 was om feedback te verwerken van Society 5.0 en apparaten te 
 
 ### Sprint 4
 
-Classification detectie emoties, research naar LLM keuze. Gebaseerd op emoties het script veranderen. Aan het einde van de experience een bon/sticker geven waarop dan de emoties laat zien van de gebruiker tijdens de experience.
+In Sprint 4 lag de focus op het AI. Classifications toevoegen aan de ervaring, de LLM-keuze voor scriptgeneratie onderbouwen en de output van de camera laten doorwerken in het script. Daarnaast ontstond het idee om aan het einde van de ervaring een bon of sticker te genereren met een overzicht van de emoties die de gebruiker tijdens de sessie heeft getoond.
 
 ## 2. Mijn rol
 
-Mijn rol binnen het project is de AI werkend krijgen en zorgen dat er AI plaatsvind binnen het project. Ideeën voor AI binnen Punishing Home is TTS, STT, Object recognition en een LLM. TTS en STT voor het praten met de AI en gesprekken kunnen voeren met het huis. Object recognition om te herkennen wanneer de bewoner thuis is en of alle klusjes gedaan zijn die gedaan moeten worden. Een LLM om antwoorden te geven op de antwoorden van de gebruiker. In sprint 3 kwam het idee naar boven om ook classification te gebruiken om te herkennen wat voor emotie de user toont. Met aan het einde de meest getoonde emotie op een bon te printen en die dan te laten zien aan de gebruiker.
+Mijn rol binnen het project is de AI werkend krijgen en zorgen dat er AI plaatsvind binnen het project. Ideeën voor AI binnen Punishing Home is TTS, STT, Object recognition en een LLM. TTS en STT voor het praten met de AI en gesprekken kunnen voeren met het huis. Object recognition om te herkennen wanneer de bewoner thuis is en of alle klusjes gedaan zijn die gedaan moeten worden. Een LLM om antwoorden te geven op de antwoorden van de gebruiker. In sprint 3 kwam het idee naar boven om ook classification te gebruiken om te herkennen wat voor emotie de user toont. Met aan het einde de meest getoonde emotie op een bon te printen en die dan te laten zien aan de gebruiker. In sprint 4 heb ik een classification prototype gemaakt. Ook heb ik research gedaan naar welke LLM het beste is voor ons project en waarom. Uiteindelijk gekozen voor `gemma4:e2b`.
 
 ## 3. Experimenten en Prototyping
 
@@ -67,7 +67,9 @@ In sprint 3 heb ik vooral gewerkt/gefinetuned, uit de feedback van society 5.0 b
 
 ### Sprint 4
 
-Naar aanleidng van de analyse naar LLM voor de script generatie is er gekozen voor `gemma4:e2b`. Gekozen voor library EmotiEffLib voor de classificatie van emoties. De library is gekozen omdat deze goed presteert op de dataset die we hebben gebruikt en omdat deze makkelijk te implementeren is in ons project. Lightweight en snel. De library is ook goed gedocumenteerd. OpenCV gekozen voor de webcam
+Op basis van de eerdere LLM-vergelijking heb ik gekozen voor `gemma4:e2b` voor het genereren van scripts. Voor de classification heb ik gekozen voor EmotiEffLib (met het enet_b0_8_best_vgaf model) in combinatie met OpenCV voor de camera. 
+
+De afweging was de balans tussen latency, memory usage en implementatie gemak in Python: een zwaarder model zou de feedbackloop tussen kijken en reageren vertragen, terwijl een ONNX-aanpak past bij een lichte lokale opzet.
 
 ## 5. Problemen
 
@@ -87,7 +89,7 @@ Ook moest ik kijken hoe ik de lichten goed kan laten samenwerken met de rest van
 
 ### Sprint 4
 
-Tijdens sprint 4 ook bezig met seminar, zo had ik dus in het grootste deel van de eerste les vrije week geen tijd om te werken aan het project. Na het seminar gewerkt aan classifications.
+In Sprint 4 zat het grootste deel van de eerste lesvrije week met het seminar, waardoor ik minder tijd had voor de classifications. Toen ik eenmaal aan de slag ging met classifications, liep ik tegen problemen aan. De API aanroep van predict_emotions leverde een `TypeError` op door het verkeerd meegegeven van argumenten. Daarnaast geeft frame voor frame classificatie snel te veel onnodige lines in de terminal. Mijn oplossing was om de input te veranderen naar positionele argumenten, logits (dus de ongenormaliseerde scores) via softmax om te zetten naar genormaliseerde percentages (bijv. een top-verdeling die op 100% uitkomt), de output te bundelen in een variabele en het printen te beperken met een interval zodat de logging bruikbaar blijft. Dan de output op een bruikbaar formaat zetten voor de scriptlogica. Uiteindelijk heb ik een werkend prototype van de classificatie kunnen maken, maar het koppelen aan de script generatie is nog niet gedaan.
 
 ## 6. Belangrijke Iteraties
 
@@ -105,7 +107,7 @@ Belangrijkste iteraties zijn het aanpassen van het script op basis van de feedba
 
 ### Sprint 4
 
-Prototype van de classificatie van emoties. Met een camera die gericht is op de gebruiker en dan de emoties classificeert en dat dan gebruikt om het script aan te passen.
+De belangrijkste iteratie in Sprint 4 was de stap van een losse script generator naar loop. Van camera-input via OpenCV -> gezichtsdetectie en crops -> EmotiEffLib-classificatie -> gestructureerde emotiepercentages in een variabele. Door de percentages niet alleen los te tonen maar ook als samenvatting (laatste meting en historie) bij te houden, ontstond een bruikbaar output om het script dynamischer te laten reageren op wat de gebruiker daadwerkelijk laat zien.
 
 ## 7. Het Eindresultaat
 
@@ -123,7 +125,7 @@ Eind van deze sprint is een script dat aangepast is op basis van de feedback die
 
 ### Sprint 4
 
-Eind van deze sprint is werkende classification die gericht is op de gebruiker tijdens de experience.
+Aan het einde van Sprint 4 is er een werkend prototype voor classifications op de live camerafeed van de gebruiker, inclusief omzetting naar percentages en een samenvatting in Python. Hiermee vormt de classification een bruikbare basis om het script dynamisch aan te sturen en daarna een emotie-overzicht op een bon of sticker te printen.
 
 ## 8. Geleerd
 
@@ -141,7 +143,7 @@ In deze sprint heb ik geleerd dat het belangrijk is om feedback te krijgen van g
 
 ### Sprint 4
 
-Geleerd hoe classifications werken en hoe ze toegepast kunnen worden in een smart home. Ook geleerd hoe ik een camera kan gebruiken om de emoties van de gebruiker te classificeren. Ook geleerd hoe ik de classificatie kan implementeren in het smart home en hoe ik dit kan laten samenwerken met de rest van het huis.
+Ik heb geleerd hoe een simpele classification in de praktijk reageert op echte camera input en waar de moeilijkheden zit tussen model-API's, dependencies en leesbare output. Ik heb geleerd dat goede modellen (gemma4:e2b en EmotiEffLib) pas echt werken als de techniek eromheen klopt. Dingen als errorhandling, softmax afronding en rate-limiting zorgen ervoor dat de data ook echt bruikbaar is voor het huis.
 
 ## 9. Volgende Iteraties
 
@@ -159,4 +161,4 @@ Volgende iteraties zijn het maken van classifactions en dat dan laten werken op 
 
 ### Sprint 4
 
-Meer devices in het smart home aansluiten en dat dan laten samenwerken met de AI. ook meer testen met de classificatie van emoties en dat dan gebruiken om het script aan te passen. Ideeën zijn om een boor te gebruiken voor het geluid om zo dan bijvoorbeeld de gebruiker te laten schrikken. Anders ook object recognition gebruiken om te kijken of de gebruiker thuis is en of alle klusjes gedaan zijn die gedaan moeten worden. ook meer testen met de classificatie van emoties en dat dan gebruiken om het script aan te passen. Script aanpassen op basis van de emoties van de gebruiker.
+De volgende stap is het daadwerkelijk koppelen van de opgeslagen emotion variables aan de script generation van `gemma4:e2b`, en dit uitgebreider testen onder wisselend licht, camerahoeken en gezichtsuitdrukkingen. Daarna wil ik de sticker maker aan het einde van de ervaring uitwerken, meer slimme apparaten (inclusief geluidseffecten zoals een boor) synchroniseren met de AI.
